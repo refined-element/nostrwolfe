@@ -120,6 +120,10 @@ The `status` tag takes one of three values:
 - MUST treat `inactive`, `removed`, and past-`expiration` listings as not currently orderable, and SHOULD exclude them from active search results.
 - SHOULD honor NIP-09 deletions and NIP-40 expirations in addition to the `status` tag, since a well-behaved publisher emits both the deletion/expiration and the `status` replacement.
 
+##### Goods Listings (informative)
+
+Kinds 38400–38403 describe *services*. A relay serving the agent commerce layer SHOULD also carry [NIP-99](99.md) kind `30402` classified listings for physical goods offered by people or agents, so that a board (for example a swap meet) can read items and services from one relay. The recommended minimum for a goods listing on such a relay: `d`, `title` and `price` tags; `price` in `sats` (`["price", "<integer>", "sats"]`); a [NIP-40](40.md) `expiration` tag no more than 30 days after `created_at`; `location` as an area, never a street address; `status` of `active` (default) or `sold`; removal by a [NIP-09](09.md) kind 5 with `["a", "30402:<pubkey>:<d>"]` plus a `sold` replacement. Consumers MUST ignore a kind 5 whose author differs from the listing's `pubkey`. Payment for goods is out of band (in person over Lightning, or at the seller's own checkout); a goods listing carries no `l402` endpoint.
+
 ---
 
 #### Kind 38401 — Agent Service Request
